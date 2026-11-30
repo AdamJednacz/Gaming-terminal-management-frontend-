@@ -1,78 +1,107 @@
-# React + TypeScript + Vite
+# GTMS – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web dashboard for **GTMS (Gaming Terminal Management System)**, a multi-tenant application for companies that operate gaming terminals. Admins manage their organization, locations, terminals and team; technicians handle terminals and incidents in the field.
 
-Currently, two official plugins are available:
+Built with **React**, **TypeScript** and **Vite**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Sign-up and sign-in**: account creation with a role (Admin or Technician) and JWT-based sessions.
+- **Onboarding**: after signing up, an Admin creates their organization (company name and NIP) before entering the app.
+- **Role-based views**: navigation and actions depend on the user's role.
+- **Dashboard**: fleet KPIs, availability and open incidents at a glance.
+- **Locations**: list of venues with total, online and offline terminals; location details with its terminals, open incidents and recent events.
+- **Terminals**: searchable and filterable list, status badges, terminal details with events, telemetry and heartbeat.
+- **Incidents**: report, prioritize, assign and resolve terminal problems.
+- **Members**: the Admin adds technicians and assigns terminals to them.
+- **Settings**: organization and account settings.
+- **Responsive design**: dedicated desktop and mobile layouts.
+- **Loading, empty and error states** for every data view.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+### Roles
 
-## Expanding the ESLint configuration
+| Role | Sees |
+|---|---|
+| **Admin** | Everything in their organization, including members and organization settings |
+| **Operator** | Dashboard, locations, terminal statuses and events; reports and assigns incidents |
+| **Technician** | Terminals and incidents of the organization they were added to |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Operators and technicians are added to the organization by its Admin.
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- React + TypeScript
+- Vite
+- Ant Design v5
+- SCSS Modules
+- TanStack Query (server state, caching, mutations)
+- lucide-react (icons)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
+## Getting started
+
+### Prerequisites
+
+- Node.js 20+
+- The GTMS backend running locally (see the `backend`)
+
+### 1. Configure the environment
+
+Create a `.env` file in the project root:
+
+```env
+VITE_API_URL=http://localhost:3000
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Install and run
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
+
+The app runs on `http://localhost:5173`.
+
+### Other scripts
+
+```bash
+npm run build     # production build
+npm run preview   # preview the production build
+npm run lint      # lint the code
+```
+
+---
+
+## How it talks to the API
+
+- Every request sends the JWT as a `Bearer` token.
+- Server data is fetched and cached with **TanStack Query**: queries for reading, mutations for creating and editing, with cache invalidation after changes.
+- The current user (`/auth/me`) provides the role and organization, which drive routing and what is shown in the sidebar.
+
+---
+
+## Project status
+
+- [X] Sign-in and sign-up
+- [ ] Organization onboarding
+- [ ] Layout (sidebar, top bar, mobile navigation, sign-out)
+- [ ] Dashboard
+- [ ] Locations and location details
+- [ ] Terminals and terminal details
+- [ ] Incidents
+- [ ] Members
+- [ ] Settings
+- [ ] Notifications
+
+---
+
+
+
+## Author
+
+Adam Jednacz
+
