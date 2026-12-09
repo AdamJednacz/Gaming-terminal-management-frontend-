@@ -1,14 +1,13 @@
-import { Avatar, Button, Drawer, Grid, Layout, Popover, Tag } from 'antd';
+import { Avatar, Button, Drawer, Grid, Layout, Popover, Spin, Tag } from 'antd';
 import Sider from 'antd/es/layout/Sider';
 import styles from './HomeLayout.module.scss';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Text from '../../reusableComponents/text/Text';
 import {
   appThemeTokens,
   iconSharedProps,
   iconSizes,
 } from '../../utils/styles-config';
-
 import { Header } from 'antd/es/layout/layout';
 import { ChevronDown, LogOut, Menu } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -17,6 +16,8 @@ import { useAuth } from '../../hooks/useAuth';
 import { UserOutlined } from '@ant-design/icons';
 import { HomeLayoutConfig, type HomeLayoutMenuItemType } from './config';
 import LogoutModal from '../../components/modals/logoutModal/LogoutModal';
+import { RoutePath } from '../../common/enums/routePath';
+import { UserRole } from '../../common/enums/userRoles';
 
 const { useBreakpoint } = Grid;
 
@@ -26,7 +27,8 @@ const HomeLayout = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const location = useLocation();
   const screens = useBreakpoint();
-  const { user, logout } = useAuth();
+  const { user, logout, isLoading, isAuthorized } = useAuth();
+
   const navigate = useNavigate();
 
   const items = HomeLayoutConfig.getItems();
@@ -36,7 +38,26 @@ const HomeLayout = () => {
     .split('/')
     .filter(Boolean)
     .map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1));
+  if (isLoading || (isAuthorized && !user)) {
+    return <Spin fullscreen />;
+  }
 
+  if (!user) {
+    return <Navigate to={RoutePath.SIGN_IN} replace />;
+  }
+
+  if (!user.organizationId) {
+    return (
+      <Navigate
+        to={
+          user.role === UserRole.ADMIN
+            ? RoutePath.CREATE_ORGANIZATION
+            : RoutePath.ORGANIZATION_CODE
+        }
+        replace
+      />
+    );
+  }
   const renderUserSettings = (itemsApartForm?: ReactNode) => (
     <div className={styles.userSettings}>
       <div className={`${styles.userSettingsItem} ${styles.userData}`}>
@@ -177,3 +198,4 @@ const HomeLayout = () => {
 };
 
 export default HomeLayout;
+// dodać zakładke organization gdzie admin może zarządzać kodem organizacji i zarządzać użytkownikami i widzi ich profile oraz przypisane do nich rzeczy

@@ -24,6 +24,7 @@ interface AuthContextType {
   isAuthorized: boolean;
   login: (p: AuthSignInSchema) => Promise<void>;
   logout: () => void;
+  refreshSession: () => Promise<UserModel | undefined>;
 }
 
 // Get sign in data
@@ -87,7 +88,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     },
     [resetAuth],
   );
-
+  const refreshSession = async () => {
+    const t = await AuthAPI.refreshToken();
+    applyToken(t);
+    return authorizeUserSession(false);
+  };
   useEffect(() => {
     if (!token) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -113,6 +118,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     user,
     login,
     logout,
+    refreshSession,
     isAdmin,
     isTechnician,
     isOperator,

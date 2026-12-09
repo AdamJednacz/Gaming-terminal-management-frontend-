@@ -1,10 +1,9 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import type { AuthSignUpSchema } from '../common/schemas/authSchemas';
 import { AuthAPI } from '../api/auth';
-
 import type { UserModel } from '../common/models/user.model';
 import { useNavigate } from 'react-router-dom';
-import { MutationKey } from '../common/enums/queryKey';
+import { MutationKey, QueryKey } from '../common/enums/queryKey';
 import { RoutePath } from '../common/enums/routePath';
 import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
@@ -15,6 +14,13 @@ export const useAuth = () => {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return authContext;
+};
+
+export const useMe = () => {
+  return useQuery<UserModel, Error>({
+    queryKey: [...QueryKey.AUTH_ME],
+    queryFn: () => AuthAPI.authMe(),
+  });
 };
 
 export const useSignUpMutation = () => {
