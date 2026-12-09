@@ -6,4 +6,8 @@ export interface UserModel {
   firstName: string;
   lastName: string;
   role: UserRole;
+  termsOfService: boolean;
+  organizationId: number | null;
+  createdAt: string;
+  updatedAt: string;
 }

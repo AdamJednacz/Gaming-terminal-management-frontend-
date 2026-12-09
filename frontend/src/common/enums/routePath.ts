@@ -8,4 +8,6 @@ export enum RoutePath {
   SETTINGS = '/settings',
   SIGN_IN = '/sign_in',
   SIGN_UP = '/sign_up',
+  CREATE_ORGANIZATION = '/create_organization',
+  ORGANIZATION_CODE = '/organization_code',
 }

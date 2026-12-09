@@ -1,4 +1,4 @@
-import { Alert, Button, Checkbox, Col, Form, Input, Row } from 'antd';
+import { Button, Checkbox, Col, Form, Input, Row, Select } from 'antd';
 import styles from './Auth.module.scss';
 import { useSignUpMutation } from '../../hooks/useAuth';
 import Text from '../../reusableComponents/text/Text';
@@ -7,6 +7,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { AuthSignUpSchema } from '../../common/schemas/authSchemas';
 import { useState } from 'react';
 import { getApiErrorMessages } from '../../utils/getApiErrorMessages';
+import { UserRole } from '../../common/enums/userRoles';
+import ErrorAlert from '../../reusableComponents/errorAlert/ErrorAlert';
 const Register = () => {
   const [form] = Form.useForm<AuthSignUpSchema>();
   const [error, setError] = useState<string[]>([]);
@@ -36,6 +38,7 @@ const Register = () => {
         form={form}
         onFinish={handleSubmit}
         autoComplete="off"
+        initialValues={{ role: UserRole.TECHNICIAN }}
       >
         <Row gutter={[24, 0]}>
           <Col span={24} sm={12}>
@@ -69,6 +72,19 @@ const Register = () => {
           rules={[{ required: true, message: 'Please input your email!' }]}
         >
           <Input size="large" placeholder={'email@example.com'} />
+        </Form.Item>
+        <Form.Item
+          label={'Role'}
+          name="role"
+          rules={[{ required: true, message: 'Please select your role!' }]}
+        >
+          <Select
+            options={[
+              { value: UserRole.ADMIN, label: 'Admin' },
+              { value: UserRole.TECHNICIAN, label: 'Technician' },
+              { value: UserRole.OPERATOR, label: 'Operator' },
+            ]}
+          />
         </Form.Item>
         <Row gutter={[24, 0]}>
           <Col span={24} sm={12}>
@@ -107,24 +123,7 @@ const Register = () => {
         >
           <Checkbox>I agree to the terms and conditions</Checkbox>
         </Form.Item>
-        {error.length > 0 && (
-          <Alert
-            type="error"
-            showIcon
-            className={styles.errorAlert}
-            message={
-              error.length === 1 ? (
-                error[0]
-              ) : (
-                <ul className={styles.errorList}>
-                  {error.map((message) => (
-                    <li key={message}>{message}</li>
-                  ))}
-                </ul>
-              )
-            }
-          />
-        )}
+        <ErrorAlert error={error} />
         <Form.Item label={null}>
           <Button
             className={styles.submitButton}

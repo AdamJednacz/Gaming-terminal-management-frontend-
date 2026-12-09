@@ -59,7 +59,7 @@ const put = <P, R>(url: string, payload?: P, opts?: AxiosRequestConfig) =>
     },
   );
 
-const patch = <P, R>(url: string, payload?: P, opts?: AxiosRequestConfig) =>
+const patch = <R, P>(url: string, payload?: P, opts?: AxiosRequestConfig) =>
   axiosInstance.patch<R>(
     url,
     payload instanceof FormData ? payload : JSON.stringify(payload),

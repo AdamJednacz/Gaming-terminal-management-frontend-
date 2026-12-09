@@ -1,16 +1,17 @@
-import { Alert, Button, Form, Input } from 'antd';
+import { Button, Form, Input } from 'antd';
 import styles from './Auth.module.scss';
 import { useAuth } from '../../hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
 import { RoutePath } from '../../common/enums/routePath';
 import { useState } from 'react';
 import { getApiErrorMessages } from '../../utils/getApiErrorMessages';
+import ErrorAlert from '../../reusableComponents/errorAlert/ErrorAlert';
 
 const Login = () => {
   const [form] = Form.useForm();
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [errorMessages, setErrorMessages] = useState<string[]>([]);
+  const [error, setError] = useState<string[]>([]);
   const [isProcessing, setIsProcessing] = useState<boolean>();
   const handleSubmit = async () => {
     setIsProcessing(true);
@@ -24,12 +25,12 @@ const Login = () => {
         console.log('Login success');
       })
       .catch((error) => {
-        setErrorMessages(getApiErrorMessages(error));
+        setError(getApiErrorMessages(error));
       })
       .finally(() => {
         setIsProcessing(false);
-        if (errorMessages.length < 0) {
-          navigate(RoutePath.DASHBOARD);
+        if (error.length < 0) {
+          navigate(RoutePath.HOME);
         }
       });
   };
@@ -58,24 +59,7 @@ const Login = () => {
         >
           <Input.Password size="large" placeholder="********" />
         </Form.Item>
-        {errorMessages.length > 0 && (
-          <Alert
-            type="error"
-            showIcon
-            className={styles.errorAlert}
-            message={
-              errorMessages.length === 1 ? (
-                errorMessages[0]
-              ) : (
-                <ul className={styles.errorList}>
-                  {errorMessages.map((message) => (
-                    <li key={message}>{message}</li>
-                  ))}
-                </ul>
-              )
-            }
-          />
-        )}
+        <ErrorAlert error={error} />
         <Form.Item label={null}>
           <Button
             className={styles.submitButton}

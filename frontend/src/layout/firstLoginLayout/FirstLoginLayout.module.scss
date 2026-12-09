@@ -1,0 +1,8 @@
+.firstLoginLayout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--app-spacing-5);
+  height: 100vh;
+}
